@@ -55,7 +55,7 @@ static const Rule rules[] = {
 	 */
 	/* class      instance    title       tags mask     isfloating   monitor */
 	{ "Gimp",	  NULL,			NULL,		0,				1,			 -1 },
-	{ "Firefox",  NULL,			NULL,		1 << 8,			0,			 -1 },
+	{ "Firefox",  NULL,			NULL,		0,			    0,			 -1 },
 	{ NULL,		  "spterm",		NULL,		SPTAG(0),		1,			 -1 },
 	{ NULL,		  "spfm",		NULL,		SPTAG(1),		1,			 -1 },
 	{ NULL,		  "keepassxc",	NULL,		SPTAG(2),		0,			 -1 },
@@ -98,6 +98,10 @@ static const char *dmenucmd[] = { "dmenu_run", NULL };
 static const char *termcmd[]  = { "st", NULL };
 static const char *upbrightness[]   = { "brightnessctl", "set", "+5%", NULL };
 static const char *downbrightness[] = { "brightnessctl", "set", "5%-", NULL };
+static const char *upvol[]   = { "/bin/sh", "-c", "pamixer -i 5; kill -s USR1 $(pidof slstatus)", NULL };
+static const char *downvol[] = { "/bin/sh", "-c", "pamixer -d 5; kill -s USR1 $(pidof slstatus)", NULL };
+static const char *mutevol[] = { "/bin/sh", "-c", "pamixer -t;   kill -s USR1 $(pidof slstatus)", NULL };
+
 #include "movestack.c"
 
 static const Key keys[] = {
@@ -137,7 +141,10 @@ static const Key keys[] = {
 	{ MODKEY,            			XK_y,  	   togglescratch,  {.ui = 0 } },
 	{ MODKEY,            			XK_u,	   togglescratch,  {.ui = 1 } },
 	{ MODKEY,            			XK_x,	   togglescratch,  {.ui = 2 } },
-	TAGKEYS(                        XK_1,                      0)
+	{ 0,                            XF86XK_AudioRaiseVolume, spawn, {.v = upvol   } },
+    { 0,                            XF86XK_AudioLowerVolume, spawn, {.v = downvol } },
+    { 0,                            XF86XK_AudioMute,        spawn, {.v = mutevol } },
+    TAGKEYS(                        XK_1,                      0)
 	TAGKEYS(                        XK_2,                      1)
 	TAGKEYS(                        XK_3,                      2)
 	TAGKEYS(                        XK_4,                      3)
