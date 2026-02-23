@@ -96,9 +96,8 @@ static const char *monocles[] = { "[1]", "[2]", "[3]", "[4]", "[5]", "[6]", "[7]
 static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[] = { "dmenu_run", NULL };
 static const char *termcmd[]  = { "st", NULL };
-static const char *upbrightness[]   = { "xbacklight", "-inc", "10", NULL };
-static const char *downbrightness[] = { "xbacklight", "-dec", "10", NULL };
-
+static const char *upbrightness[]   = { "brightnessctl", "set", "+5%", NULL };
+static const char *downbrightness[] = { "brightnessctl", "set", "5%-", NULL };
 #include "movestack.c"
 
 static const Key keys[] = {
